@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  discord-sender:
+    build:
+      context: .
+      platform: linux/amd64
+    image: discord-sender:latest
+    platform: linux/amd64
+    environment:
+      # Set your Discord webhook URL here or in a .env file
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
+    # Override command to send a message
+    # Usage: docker-compose run discord-sender --message "Your message here"
+    profiles:
+      - manual
